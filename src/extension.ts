@@ -27,6 +27,7 @@ import { Logger } from "./core/logger.js";
 import { TodosService } from "./services/todosService.js";
 import { SnapTodoIndicator } from "./ui/indicator.js";
 import { TodoDrawer } from "./ui/drawer.js";
+import { releasePhantomHoverLock } from "./ui/todoItem.js";
 
 // ─── Extension Class ──────────────────────────────────────────────────────────
 
@@ -118,6 +119,9 @@ export default class SnapTodoExtension extends Extension {
       this._positionChangedId = 0;
     }
 
+    // CLEANUP: Purge module-level timeouts to satisfy EGO main-loop guidelines
+    releasePhantomHoverLock();
+
     // Destroy UI (indicator's own destroy() handles its signal cleanup)
     this._indicator?.destroy();
     this._indicator = null;
@@ -132,7 +136,6 @@ export default class SnapTodoExtension extends Extension {
 
     Logger.info("disabled");
   }
-
   // ─── Keybinding Management ────────────────────────────────────────────────
 
   /**

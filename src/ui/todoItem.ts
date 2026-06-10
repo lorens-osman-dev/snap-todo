@@ -57,6 +57,18 @@ export function acquirePhantomHoverLock(targetActor: Clutter.Actor, ms: number =
   });
 }
 
+/**
+ * CLEANUP: Explicitly clear the module-level phantom hover timeout.
+ * Must be called in the extension's disable() hook to satisfy EGO main-loop guidelines.
+ */
+export function releasePhantomHoverLock(): void {
+  if (_phantomHoverLockId !== 0) {
+    GLib.source_remove(_phantomHoverLockId);
+    _phantomHoverLockId = 0;
+  }
+  _intendedFocusActor = null;
+}
+
 // ─── Registration ─────────────────────────────────────────────────────────────
 
 export const TodoItem = GObject.registerClass(

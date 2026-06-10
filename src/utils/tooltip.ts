@@ -29,11 +29,26 @@ export function setupTooltip(actor: St.Widget, text: string | (() => string)): v
 
   actor.connect("notify::hover", () => {
     if (actor.hover) {
+      // ─── Timer Cleanup Fix ───
+      // We must clear any existing timeout before spawning a new one.
+      // notify::hover can fire multiple times, and failing to clear the
+      // previous timeout ID leads to orphaned timers continuing to execute.
+      if (timeoutId) {
+        GLib.source_remove(timeoutId);
+        timeoutId = null;
+      }
+
       timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
-        if (!actor.hover) return GLib.SOURCE_REMOVE;
+        if (!actor.hover) {
+          timeoutId = null;
+          return GLib.SOURCE_REMOVE;
+        }
 
         const tipText = typeof text === "function" ? text() : text;
-        if (!tipText) return GLib.SOURCE_REMOVE;
+        if (!tipText) {
+          timeoutId = null;
+          return GLib.SOURCE_REMOVE;
+        }
 
         // Ensure any previous tooltip is destroyed before creating a new one
         destroyTooltip();
@@ -89,6 +104,8 @@ export function setupTooltip(actor: St.Widget, text: string | (() => string)): v
 
         tooltip.set_position(tipX, tipY);
 
+        // CLEANUP: Reset the timeout ID now that execution has completed natively
+        timeoutId = null;
         return GLib.SOURCE_REMOVE;
       });
     } else {

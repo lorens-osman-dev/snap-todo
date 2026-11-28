@@ -8,31 +8,27 @@
 </p>
 
 ## ⚡ 1. The Quick Capture Philosophy
+
 **1.** Hit `Alt + T`  
 **2.** Write  
-**3.** Press `Enter`  
-
+**3.** Press `Enter`
 
 ## ⚡ 2. The Fluidity System
 
 Navigate, organize, and complete your todos incredibly fast and easy.
 
-| Action | Shortcut | Description |
-| :--- | :--- | :--- |
-| **Toggle Snap-todo** | `Alt + T` *(Customizable)* | Instantly opens the dropdown menu or slide-out drawer. Focus is automatically trapped in the text entry. |
-| **Navigate** | `Up` / `Down` / `Tab` | Fluidly navigate through your todos. |
-| **Reorder Todos** | `Alt + Up/Down` | Reorder todos by pressing Alt and moving the todo up or down using arrows. |
-| **Toggle Status** | `Space` | Mark a todo as completed or active. |
-| **Delete Todo** | `Delete` | Remove a todo. |
-| **Dismiss UI** | `Esc` | Close the drawer and return to your workspace. |
-
-
-
-
+| Action               | Shortcut                   | Description                                                                                              |
+| :------------------- | :------------------------- | :------------------------------------------------------------------------------------------------------- |
+| **Toggle Snap-todo** | `Alt + T` _(Customizable)_ | Instantly opens the dropdown menu or slide-out drawer. Focus is automatically trapped in the text entry. |
+| **Navigate**         | `Up` / `Down` / `Tab`      | Fluidly navigate through your todos.                                                                     |
+| **Reorder Todos**    | `Alt + Up/Down`            | Reorder todos by pressing Alt and moving the todo up or down using arrows.                               |
+| **Toggle Status**    | `Space`                    | Mark a todo as completed or active.                                                                      |
+| **Delete Todo**      | `Delete`                   | Remove a todo.                                                                                           |
+| **Dismiss UI**       | `Esc`                      | Close the drawer and return to your workspace.                                                           |
 
 ## ⚡ 3. Dual UI Modes
-Choose the layout that fits your workflow.
 
+Choose the layout that fits your workflow.
 
 Note : Click on the features to see screenshots for each feature.
 <br>
@@ -99,15 +95,19 @@ Note : Click on the features to see screenshots for each feature.
 
 </details>
 
-
-
 ## Installation
 
-To install the latest version of the extension head to the Official GNOME Extensions website.
+<!-- To install the latest version of the extension head to the Official GNOME Extensions website.
 
 <a href="https://extensions.gnome.org/extension/7831/snap-todo/">
   <img height="80" src="assets/ego.png">
-</a>
+</a> -->
+
+### Install directly from GitHub
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lorens-osman-dev/snap-todo/main/scripts/downloadAndInstall.sh | bash
+```
 
 ## Support
 

@@ -6,7 +6,9 @@
   "scripts": {
     "build": "make build",
     "pack": "make pack",
-    "test": "make clean && make test",
+    "test": "make clean && make test-devkit",
+    "test:unit": "node --test tests/indicator.test.js",
+    "test:wayland": "npm run build && node tests/wayland-pointer.js",
     "install": "make install",
     "clean": "make clean"
   },

@@ -1,6 +1,6 @@
 {
   "name": "Snap Todo",
-  "description": "Snap Todo lets you write and manage your todos without friction\n\nThe Quick Capture Philosophy\n\t- Hit [Alt + T]\n\t- Write\n\t- Press [Enter]\n\nThe Fluidity System\n\t- Open Snap-todo with [Alt + T] (Customizable)\n\t- Navigate with [Up], [Down] or [Tab]\n\t- Reorder Todos with [Alt + Up/Down]\n\t- Mark a todo complete with [Space]\n\t- Delete Todo with [Delete]\n\t- Exit with [Esc]",
+  "description": "Snap Todo lets you write and manage your todos without friction\n\nThe Quick Capture Philosophy\n\t- Hit [Alt + T]\n\t- Write\n\t- Press [Enter]\n\nThe Fluidity System\n\t- Open Snap-todo with [Alt + T] (Customizable)\n\t- Navigate with [Up], [Down] or [Tab]\n\t- Reorder Todos with [Alt + Up/Down]\n\t- Mark a todo complete with [Space]\n\t- Delete Todo with [Delete]\n\t- Exit with [Esc]\n\nNotice: This extension utilizes clipboard access to copy your formatted tasks.",
   "uuid": "snap-todo@lorens.com",
   "shell-version": [
     "45",

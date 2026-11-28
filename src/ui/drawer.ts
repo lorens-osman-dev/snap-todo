@@ -299,9 +299,10 @@ export class TodoDrawer {
     entryBox.add_child(this.addBtn);
     this._actor.add_child(entryBox);
 
-    // Inject into the global UI layer
-    Main.layoutManager.uiGroup.add_child(this._shield);
-    Main.layoutManager.uiGroup.add_child(this._actor);
+    // Keep the panel clickable above both drawer surfaces so its indicator
+    // can close the drawer or open preferences while the drawer is visible.
+    Main.layoutManager.uiGroup.insert_child_below(this._shield, Main.layoutManager.panelBox);
+    Main.layoutManager.uiGroup.insert_child_below(this._actor, Main.layoutManager.panelBox);
 
     this._updateGeometry();
     Main.layoutManager.connect("monitors-changed", () => this._updateGeometry());

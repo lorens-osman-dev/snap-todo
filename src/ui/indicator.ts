@@ -86,20 +86,34 @@ export const SnapTodoIndicator = GObject.registerClass(
       this._settingsChangedId = this._settings.connect("changed", () => this._refresh());
 
       // ── Input Handling (Pointer Events) ───
-      this.connect("button-press-event", (_actor: unknown, event: Clutter.Event) => {
+      // Shell 50's click gesture consumes presses before the legacy signals.
+      // Own activation here, before older Shells' default menu event handler.
+      const clickGesture = (this as unknown as {
+        _clickGesture?: { set_enabled(enabled: boolean): void };
+      })._clickGesture;
+      clickGesture?.set_enabled(false);
+
+      this.connect("captured-event", (_actor: unknown, event: Clutter.Event) => {
+        if (event.type() === Clutter.EventType.TOUCH_BEGIN) {
+          this.toggleUI();
+          return Clutter.EVENT_STOP;
+        }
+        if (event.type() !== Clutter.EventType.BUTTON_PRESS) {
+          return Clutter.EVENT_PROPAGATE;
+        }
         const button = event.get_button();
 
         // Right-click → open Adwaita preferences window
         if (button === 3) {
-          this._extension.openPreferences();
           this.menu.close();
+          this._drawer.close();
+          this._extension.openPreferences();
           return Clutter.EVENT_STOP;
         }
 
-        // Left-click in drawer mode → intercept and toggle Wayland drawer instead
-        if (button === 1 && this._settings.get_boolean("use-drawer")) {
-          if ((this.menu as any).isOpen) this.menu.close();
-          this._drawer.toggle();
+        // Left-click → activate only the configured surface, never both.
+        if (button === 1) {
+          this.toggleUI();
           return Clutter.EVENT_STOP;
         }
 

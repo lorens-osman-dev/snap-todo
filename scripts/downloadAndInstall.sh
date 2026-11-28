@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly DOWNLOAD_URL='https://github.com/lorens-osman-dev/snap-todo/blob/main/snap-todo%40lorens.com.zip'
+readonly DOWNLOAD_URL='https://raw.githubusercontent.com/lorens-osman-dev/snap-todo/main/snap-todo%40lorens.com.zip'
 readonly ARCHIVE_NAME='snap-todo@lorens.com.zip'
 
 if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
